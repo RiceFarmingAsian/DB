@@ -1,0 +1,159 @@
+<!--
+    Group Members:  Archisha Vikram Sasson, axs210383
+                    Brandon Wang, bhw180000
+                    Daniel Bae, dxb220063
+                    Sanjush Lingamaneni, sxl210092
+                    Sergio Moya, sxm210175
+
+    Project: SmartStock
+
+    Description: Form to record a sale transaction.
+    Includes fields for:    SaleID
+                            ProductID
+                            Customer Name
+                            Quantity Sold
+                            Sale Date
+                            Total Sale Amount
+-->
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Record Sale</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    input[type="submit"] {
+      background-color: #800020;
+      color: white;
+      border: none;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-size: 15px;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #b03c4e;
+    }
+  </style>
+</head>
+<body>
+    <div style="
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      font-size: 14px;
+      z-index: 1000;
+    ">
+      <strong style="color: #000000;">Quick Nav</strong><br><br>
+      <a href="{{ url_for('index') }}" style="
+        display: block;
+        margin-bottom: 8px;
+        text-decoration: none;
+        color: #800020;
+      " onmouseover="this.style.color='#b03c4e'" onmouseout="this.style.color='#800020'">Home</a>
+
+      <a href="{{ url_for('add') }}" style="
+        display: block;
+        margin-bottom: 8px;
+        text-decoration: none;
+        color: #800020;
+      " onmouseover="this.style.color='#b03c4e'" onmouseout="this.style.color='#800020'">Add Product</a>
+
+      <a href="{{ url_for('edit') }}" style="
+        display: block;
+        margin-bottom: 8px;
+        text-decoration: none;
+        color: #800020;
+      " onmouseover="this.style.color='#b03c4e'" onmouseout="this.style.color='#800020'">Edit Product</a>
+
+      <a href="{{ url_for('delete') }}" style="display: block; margin-bottom: 8px; text-decoration: none; color: #800020;" onmouseover="this.style.color='#b03c4e'" onmouseout="this.style.color='#800020'">Delete Product</a>
+
+      <a href="{{ url_for('restock') }}" style="
+        display: block;
+        margin-bottom: 8px;
+        text-decoration: none;
+        color: #800020;
+      " onmouseover="this.style.color='#b03c4e'" onmouseout="this.style.color='#800020'">Restock</a>
+
+      <a href="{{ url_for('record') }}" style="
+        display: block;
+        margin-bottom: 8px;
+        text-decoration: none;
+        color: #800020;
+      " onmouseover="this.style.color='#b03c4e'" onmouseout="this.style.color='#800020'">Record Sale</a>
+
+      <a href="{{ url_for('inven') }}" style="
+        display: block;
+        text-decoration: none;
+        color: #800020;
+      " onmouseover="this.style.color='#b03c4e'" onmouseout="this.style.color='#800020'">View Inventory</a>
+    </div>
+    <div class="form-container">
+        <h2>Record a Sale</h2>
+        <form>
+            <label>Sale ID:</label><br>
+            <input type="text" name="saleID" required><br><br>
+
+                <label>Product ID:</label><br>
+                <input type="text" name="productID" required><br><br>
+
+                    <label>Customer Name:</label><br>
+                    <input type="text" name="customerName"><br><br>
+
+                        <label>Quantity Sold:</label><br>
+                        <input type="number" name="quantitySold" min="1" required><br><br>
+
+                            <label>Sale Date:</label><br>
+                            <input type="date" name="saleDate"><br><br>
+
+                                <label>Total Sale Amount:</label><br>
+                                <input type="number" name="totalSaleAmount" step="0.01" required><br><br>
+
+                                    <input type="submit" value="Record Sale">
+                                    </form>
+        </div>
+</body>
+</html>
+

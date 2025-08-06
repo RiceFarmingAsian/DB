@@ -1,0 +1,98 @@
+<!--
+    Group Members:  Archisha Vikram Sasson, axs210383
+                    Brandon Wang, bhw180000
+                    Daniel Bae, dxb220063
+                    Sanjush Lingamaneni, sxl210092
+                    Sergio Moya, sxm210175
+
+    Project: SmartStock
+
+    Description: Home page dashboard for SmartStock.
+    Includes links to:      Add Product
+                            Edit Product
+                            Delete Product
+                            Restock
+                            Record Sale
+                            View Inventory
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, intitial-scale=1.0">
+    <link rel = "stylesheet" href = "{{url_for('static', filename = 'styles.css') }}">
+  <title>SmartStock Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f7fa;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 60px;
+    }
+
+    .container {
+      background-color: white;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    a {
+      display: block;
+      background-color: #800020;
+      color: white;
+      text-decoration: none;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      font-size: 16px;
+    }
+
+    a:hover {
+      background-color: #b03c4e;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>SmartStock Dashboard</h1>
+    <a href="{{ url_for('add') }}">Add Product</a>
+    <a href="{{ url_for('edit') }}">Edit Product</a>
+    <a href="{{ url_for('delete') }}">Delete Product</a>
+    <a href="{{ url_for('restock') }}">Restock Product</a>
+    <a href="{{ url_for('record') }}">Record Sale</a>
+    <a href="{{ url_for('inven') }}"> View Inventory</a>
+  </div>
+      <table>
+        <tr>
+            <td>ProductID</td>
+            <td>Name</td>
+            <td>Price</td>
+            <td>Category</td>
+            <td>Description</td>
+        </tr>
+        {% for row in results %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
+
